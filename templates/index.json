@@ -1,0 +1,296 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Interior Design Studio — Truckee, CA",
+        "headline": "<p>Mountain modern interiors <em>inspired by the landscape</em> of Lake Tahoe.</p>",
+        "subtext": "Full-service interior design and a curated collection of furnishings for the Tahoe region.",
+        "cta_label": "Explore Our Work",
+        "cta_url": "/pages/portfolio"
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {
+        "label": "Our Philosophy",
+        "headline": "<p>Where the mountains <em>meet modern</em> living.</p>",
+        "body": "<p>Tahoe Modern is a full-service interior design studio rooted in the natural beauty of the Sierra Nevada. We design spaces that honor the landscape — warm, textured, and deeply livable. Our curated showroom brings the same sensibility to every room in your home.</p><p>From conception to completion, we work closely with each client to create interiors that are both visually stunning and profoundly functional.</p>",
+        "cta_label": "Our Story",
+        "cta_url": "/pages/about"
+      },
+      "blocks": {
+        "value_1": {
+          "type": "value",
+          "settings": {
+            "title": "Mountain Modern",
+            "description": "Design that draws from alpine texture, natural materials, and the timeless beauty of the Sierra."
+          }
+        },
+        "value_2": {
+          "type": "value",
+          "settings": {
+            "title": "California Cool",
+            "description": "Effortless living meets elevated craft. Every space we design feels as natural as the landscape around it."
+          }
+        },
+        "value_3": {
+          "type": "value",
+          "settings": {
+            "title": "Curated Always",
+            "description": "Every piece in our showroom is chosen with intention — for quality, sustainability, and lasting beauty."
+          }
+        }
+      },
+      "blocks_order": ["value_1", "value_2", "value_3"]
+    },
+    "featured_projects": {
+      "type": "featured-projects",
+      "settings": {
+        "label": "Portfolio",
+        "headline": "Selected Works",
+        "cta_label": "View All Projects",
+        "cta_url": "/pages/portfolio"
+      },
+      "blocks": {
+        "project_1": {
+          "type": "project",
+          "settings": {
+            "category": "Residential",
+            "title": "Pine & Stone Residence",
+            "location": "Truckee, CA"
+          }
+        },
+        "project_2": {
+          "type": "project",
+          "settings": {
+            "category": "Residential",
+            "title": "Lakeside Modern",
+            "location": "Tahoe City, CA"
+          }
+        },
+        "project_3": {
+          "type": "project",
+          "settings": {
+            "category": "Residential",
+            "title": "Alpine Retreat",
+            "location": "Incline Village, NV"
+          }
+        }
+      },
+      "blocks_order": ["project_1", "project_2", "project_3"]
+    },
+    "design_services": {
+      "type": "design-services",
+      "settings": {
+        "label": "What We Do",
+        "headline": "Design Services",
+        "intro": "From initial concept to final styling, we offer a range of services tailored to your vision and lifestyle.",
+        "cta_intro": "Ready to start your project?",
+        "cta_label": "Begin a Consultation",
+        "cta_url": "#contact-inquiry"
+      },
+      "blocks": {
+        "service_1": {
+          "type": "service",
+          "settings": {
+            "title": "Full Interior Design",
+            "description": "A comprehensive design experience from concept through installation. We handle every detail — space planning, material selection, furniture curation, and final styling — so you can focus on what matters most.",
+            "cta_label": "Learn More",
+            "cta_url": "/pages/services"
+          }
+        },
+        "service_2": {
+          "type": "service",
+          "settings": {
+            "title": "Design Consultation",
+            "description": "An expert perspective when you need it most. In a focused session, we'll walk through your space, answer your questions, and leave you with a clear direction forward.",
+            "cta_label": "Book a Session",
+            "cta_url": "/pages/services"
+          }
+        },
+        "service_3": {
+          "type": "service",
+          "settings": {
+            "title": "Showroom Curation",
+            "description": "Access to our thoughtfully curated collection of furniture, lighting, textiles, and accessories — all selected to complement the mountain modern aesthetic.",
+            "cta_label": "Visit the Showroom",
+            "cta_url": "/collections/all"
+          }
+        }
+      },
+      "blocks_order": ["service_1", "service_2", "service_3"]
+    },
+    "shop_the_look": {
+      "type": "shop-the-look",
+      "settings": {
+        "label": "As Seen In",
+        "headline": "Shop The Look",
+        "room_name": "Featured Space",
+        "room_title": "The Great Room",
+        "room_description": "A gathering space designed around warmth, conversation, and the view. Every piece was chosen to feel as natural as the landscape outside.",
+        "cta_label": "Shop All Pieces",
+        "cta_url": "/collections/all"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product_title": "Sierra Lounge Chair",
+            "product_type": "Seating",
+            "product_price": "$2,400"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product_title": "Stone Side Table",
+            "product_type": "Tables",
+            "product_price": "$650"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product_title": "Woven Wool Throw",
+            "product_type": "Textiles",
+            "product_price": "$320"
+          }
+        }
+      },
+      "blocks_order": ["product_1", "product_2", "product_3"]
+    },
+    "curated_products": {
+      "type": "curated-products",
+      "settings": {
+        "label": "The Showroom",
+        "headline": "Curated Collection",
+        "cta_label": "Browse All Products",
+        "cta_url": "/collections/all",
+        "product_count": 4
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "title": "Sierra Lounge Chair",
+            "category": "Seating",
+            "price": "$2,400",
+            "badge": "New"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "title": "Alpine Pendant Light",
+            "category": "Lighting",
+            "price": "$780"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "title": "Stone Console Table",
+            "category": "Tables",
+            "price": "$1,200"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "title": "Woven Area Rug",
+            "category": "Rugs & Textiles",
+            "price": "$1,650"
+          }
+        }
+      },
+      "blocks_order": ["product_1", "product_2", "product_3", "product_4"]
+    },
+    "journal_press": {
+      "type": "journal-press",
+      "settings": {
+        "label": "From the Studio",
+        "headline": "Journal & Press",
+        "cta_label": "All Articles",
+        "cta_url": "/blogs/journal",
+        "show_press": true
+      },
+      "blocks": {
+        "article_1": {
+          "type": "article",
+          "settings": {
+            "tag": "Design Story",
+            "title": "Designing for the Mountain Modern Lifestyle",
+            "excerpt": "How we approach each project with a deep understanding of the Tahoe lifestyle — warm, textured, and deeply livable.",
+            "date": "June 2025"
+          }
+        },
+        "article_2": {
+          "type": "article",
+          "settings": {
+            "tag": "Showroom",
+            "title": "New Arrivals: Summer 2025 Collection",
+            "excerpt": "Our latest curation brings together artisan ceramics, reclaimed wood furniture, and hand-loomed textiles.",
+            "date": "May 2025"
+          }
+        },
+        "article_3": {
+          "type": "article",
+          "settings": {
+            "tag": "Press",
+            "title": "Tahoe Modern Featured in Mountain Living Magazine",
+            "excerpt": "Our Pine & Stone Residence project was selected as one of the top mountain homes of the year.",
+            "date": "April 2025"
+          }
+        },
+        "press_1": {
+          "type": "press",
+          "settings": {
+            "name": "Architectural Digest"
+          }
+        },
+        "press_2": {
+          "type": "press",
+          "settings": {
+            "name": "Mountain Living"
+          }
+        },
+        "press_3": {
+          "type": "press",
+          "settings": {
+            "name": "Dwell"
+          }
+        },
+        "press_4": {
+          "type": "press",
+          "settings": {
+            "name": "House Beautiful"
+          }
+        }
+      },
+      "blocks_order": ["article_1", "article_2", "article_3", "press_1", "press_2", "press_3", "press_4"]
+    },
+    "contact_inquiry": {
+      "type": "contact-inquiry",
+      "settings": {
+        "label": "Start a Project",
+        "headline": "<p>Let's create <em>something beautiful</em> together.</p>",
+        "body": "Whether you're building a new home, refreshing a space, or looking to furnish with intention — we'd love to hear from you. Every great interior begins with a conversation.",
+        "location": "Truckee, CA 96161",
+        "email": "studio@tahoemodernhome.com",
+        "hours": "Mon–Fri, 9am–5pm PT",
+        "submit_label": "Send Inquiry"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "brand_story",
+    "featured_projects",
+    "design_services",
+    "shop_the_look",
+    "curated_products",
+    "journal_press",
+    "contact_inquiry"
+  ]
+}

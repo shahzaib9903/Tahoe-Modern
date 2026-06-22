@@ -1,0 +1,195 @@
+<section class="contact-inquiry section--lg" id="section-{{ section.id }}">
+  <div class="container">
+    <div class="contact-inquiry__inner">
+      <div class="contact-inquiry__content">
+        {% if section.settings.label != blank %}
+          <p class="subheadline" style="margin-bottom: 1.5rem;">{{ section.settings.label }}</p>
+        {% endif %}
+
+        <h2 class="contact-inquiry__headline">
+          {{ section.settings.headline | default: "Let's create <em>something beautiful</em> together." }}
+        </h2>
+
+        {% if section.settings.body != blank %}
+          <p class="contact-inquiry__body">{{ section.settings.body }}</p>
+        {% endif %}
+
+        <div class="contact-info">
+          {% if section.settings.location != blank %}
+            <div class="contact-info__item">
+              <span class="contact-info__label">Studio Location</span>
+              <span class="contact-info__value">{{ section.settings.location }}</span>
+            </div>
+          {% endif %}
+          {% if section.settings.email != blank %}
+            <div class="contact-info__item">
+              <span class="contact-info__label">Email</span>
+              <span class="contact-info__value">
+                <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+              </span>
+            </div>
+          {% endif %}
+          {% if section.settings.phone != blank %}
+            <div class="contact-info__item">
+              <span class="contact-info__label">Phone</span>
+              <span class="contact-info__value">
+                <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' }}">{{ section.settings.phone }}</a>
+              </span>
+            </div>
+          {% endif %}
+          {% if section.settings.hours != blank %}
+            <div class="contact-info__item">
+              <span class="contact-info__label">Studio Hours</span>
+              <span class="contact-info__value">{{ section.settings.hours }}</span>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="inquiry-form">
+        {% form 'contact', id: 'inquiry-form' %}
+          {% if form.posted_successfully? %}
+            <div style="padding: 2rem; background: var(--color-bg-secondary); border: 1px solid var(--color-border);">
+              <p class="subheadline" style="margin-bottom: 0.75rem; color: var(--color-accent);">Message Received</p>
+              <p style="font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.7;">
+                Thank you for reaching out. A member of our team will be in touch within 1–2 business days.
+              </p>
+            </div>
+          {% else %}
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-first-name">First Name</label>
+                <input
+                  type="text"
+                  id="contact-first-name"
+                  name="contact[first_name]"
+                  autocomplete="given-name"
+                  required
+                >
+              </div>
+              <div class="form-field">
+                <label for="contact-last-name">Last Name</label>
+                <input
+                  type="text"
+                  id="contact-last-name"
+                  name="contact[last_name]"
+                  autocomplete="family-name"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">Email Address</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="contact[email]"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="contact-phone">Phone Number</label>
+              <input
+                type="tel"
+                id="contact-phone"
+                name="contact[phone]"
+                autocomplete="tel"
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="contact-service">I'm Interested In</label>
+              <select id="contact-service" name="contact[service]">
+                <option value="">Select a service</option>
+                <option value="full-design">Full Interior Design</option>
+                <option value="consultation">Design Consultation</option>
+                <option value="showroom">Showroom Visit</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Tell Us About Your Project</label>
+              <textarea
+                id="contact-message"
+                name="contact[body]"
+                rows="4"
+                placeholder="Share a bit about your space, timeline, and what you're envisioning..."
+              ></textarea>
+            </div>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn--primary">
+                {{ section.settings.submit_label | default: 'Send Inquiry' }}
+              </button>
+            </div>
+          {% endif %}
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact & Inquiry",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "Start a Project"
+    },
+    {
+      "type": "richtext",
+      "id": "headline",
+      "label": "Headline",
+      "default": "<p>Let's create <em>something beautiful</em> together.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body copy",
+      "default": "Whether you're building a new home, refreshing a space, or looking to furnish with intention — we'd love to hear from you. Every great interior begins with a conversation."
+    },
+    {
+      "type": "text",
+      "id": "location",
+      "label": "Studio location",
+      "default": "Truckee, CA 96161"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email address",
+      "default": "studio@tahoemodernhome.com"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Studio hours",
+      "default": "Mon–Fri, 9am–5pm PT"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button label",
+      "default": "Send Inquiry"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact & Inquiry"
+    }
+  ]
+}
+{% endschema %}

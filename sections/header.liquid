@@ -1,0 +1,97 @@
+<header class="site-header{% if section.settings.transparent_on_hero %} site-header--transparent{% endif %}" role="banner">
+  <a href="{{ routes.root_url }}" class="site-header__logo">
+    {% if section.settings.logo != blank %}
+      <img
+        src="{{ section.settings.logo | image_url: width: 240 }}"
+        alt="{{ shop.name }}"
+        width="120"
+        height="auto"
+      >
+    {% else %}
+      {{ shop.name }}
+    {% endif %}
+  </a>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    {% for link in linklists[section.settings.menu].links %}
+      <a
+        class="site-nav__link"
+        href="{{ link.url }}"
+        {% if link.active %}aria-current="page"{% endif %}
+      >
+        {{ link.title }}
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="site-header__actions">
+    {% if shop.customer_accounts_enabled %}
+      <a href="{{ routes.account_url }}" class="site-nav__link" aria-label="Account">
+        Account
+      </a>
+    {% endif %}
+
+    <button
+      class="header-cart-btn"
+      data-cart-toggle
+      aria-label="Open cart"
+      aria-expanded="false"
+    >
+      Cart
+      <span class="cart-count" data-count="{{ cart.item_count }}">
+        {{ cart.item_count }}
+      </span>
+    </button>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button class="mobile-nav__close" aria-label="Close menu">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <path d="M1 1L19 19M19 1L1 19" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </button>
+
+  {% for link in linklists[section.settings.menu].links %}
+    <a class="mobile-nav__link" href="{{ link.url }}">{{ link.title }}</a>
+  {% endfor %}
+
+  <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--color-border);">
+    {% if shop.customer_accounts_enabled %}
+      <a class="mobile-nav__link" href="{{ routes.account_url }}" style="font-size: 0.9rem;">Account</a>
+    {% endif %}
+  </div>
+</nav>
+<div class="mobile-nav__overlay"></div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_hero",
+      "label": "Transparent header on hero",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

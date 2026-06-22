@@ -1,0 +1,281 @@
+<section class="journal-press section--lg" id="section-{{ section.id }}">
+  <div class="container--wide">
+    <div class="journal-press__header">
+      <div>
+        {% if section.settings.label != blank %}
+          <p class="subheadline" style="margin-bottom: 1rem;">{{ section.settings.label }}</p>
+        {% endif %}
+        <h2 class="journal-press__headline">
+          {{ section.settings.headline | default: 'Journal & Press' }}
+        </h2>
+      </div>
+      {% if section.settings.cta_label != blank %}
+        <a href="{{ section.settings.cta_url | default: '/blogs/journal' }}" class="btn--text">
+          {{ section.settings.cta_label }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="journal-grid">
+      {% if section.settings.blog != blank %}
+        {% assign journal_articles = blogs[section.settings.blog].articles | limit: 3 %}
+        {% for article in journal_articles %}
+          <article class="journal-card">
+            {% if article.image != blank %}
+              <div class="journal-card__image">
+                <img
+                  src="{{ article.image | image_url: width: 900 }}"
+                  srcset="
+                    {{ article.image | image_url: width: 600 }} 600w,
+                    {{ article.image | image_url: width: 900 }} 900w
+                  "
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                  alt="{{ article.image.alt | default: article.title }}"
+                  loading="lazy"
+                  class="img-cover"
+                >
+              </div>
+            {% endif %}
+            <div class="journal-card__body">
+              {% if article.tags.size > 0 %}
+                <p class="journal-card__tag">{{ article.tags | first }}</p>
+              {% endif %}
+              <h3 class="journal-card__title">
+                <a href="{{ article.url }}">{{ article.title }}</a>
+              </h3>
+              {% if article.excerpt != blank %}
+                <p class="journal-card__excerpt">{{ article.excerpt | strip_html }}</p>
+              {% endif %}
+              <div class="journal-card__meta">
+                <span>{{ article.published_at | date: '%B %d, %Y' }}</span>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        {% for block in section.blocks %}
+          {% if block.type == 'article' %}
+            <article class="journal-card" {{ block.shopify_attributes }}>
+              {% if block.settings.image != blank %}
+                <div class="journal-card__image">
+                  <img
+                    src="{{ block.settings.image | image_url: width: 900 }}"
+                    alt="{{ block.settings.title | default: 'Article' }}"
+                    loading="lazy"
+                    class="img-cover"
+                  >
+                </div>
+              {% endif %}
+              <div class="journal-card__body">
+                {% if block.settings.tag != blank %}
+                  <p class="journal-card__tag">{{ block.settings.tag }}</p>
+                {% endif %}
+                <h3 class="journal-card__title">
+                  <a href="{{ block.settings.link | default: '#' }}">{{ block.settings.title | default: 'Article Title' }}</a>
+                </h3>
+                {% if block.settings.excerpt != blank %}
+                  <p class="journal-card__excerpt">{{ block.settings.excerpt }}</p>
+                {% endif %}
+                <div class="journal-card__meta">
+                  <span>{{ block.settings.date }}</span>
+                </div>
+              </div>
+            </article>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_press %}
+      <div class="press-bar">
+        <p class="press-bar__label">As Featured In</p>
+        <div class="press-logos">
+          {% for block in section.blocks %}
+            {% if block.type == 'press' %}
+              {% if block.settings.logo != blank %}
+                <a href="{{ block.settings.url | default: '#' }}" class="press-logo" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+                  <img
+                    src="{{ block.settings.logo | image_url: width: 200 }}"
+                    alt="{{ block.settings.name }}"
+                    style="max-height: 28px; width: auto; object-fit: contain; filter: grayscale(1); opacity: 0.5; transition: opacity 0.3s ease;"
+                    onmouseenter="this.style.opacity='0.8'"
+                    onmouseleave="this.style.opacity='0.5'"
+                  >
+                </a>
+              {% else %}
+                <a href="{{ block.settings.url | default: '#' }}" class="press-logo" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+                  {{ block.settings.name }}
+                </a>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Journal & Press",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "From the Studio"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Section headline",
+      "default": "Journal & Press"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "View all CTA",
+      "default": "All Articles"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog (overrides manual articles)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_press",
+      "label": "Show press logos",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Article image"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Article tag",
+          "default": "Design Story"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Article title",
+          "default": "Designing for the Mountain Modern Lifestyle"
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Excerpt",
+          "default": "How we approach each project with a deep understanding of the Tahoe lifestyle and landscape."
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Publication date",
+          "default": "June 2025"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Article URL"
+        }
+      ]
+    },
+    {
+      "type": "press",
+      "name": "Press Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Publication logo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Publication name",
+          "default": "Architectural Digest"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Journal & Press",
+      "blocks": [
+        {
+          "type": "article",
+          "settings": {
+            "tag": "Design Story",
+            "title": "Designing for the Mountain Modern Lifestyle",
+            "excerpt": "How we approach each project with a deep understanding of the Tahoe lifestyle — warm, textured, and deeply livable.",
+            "date": "June 2025"
+          }
+        },
+        {
+          "type": "article",
+          "settings": {
+            "tag": "Showroom",
+            "title": "New Arrivals: Summer 2025 Collection",
+            "excerpt": "Our latest curation brings together artisan ceramics, reclaimed wood furniture, and hand-loomed textiles.",
+            "date": "May 2025"
+          }
+        },
+        {
+          "type": "article",
+          "settings": {
+            "tag": "Press",
+            "title": "Tahoe Modern Featured in Mountain Living Magazine",
+            "excerpt": "Our Pine & Stone Residence project was selected as one of the top mountain homes of the year.",
+            "date": "April 2025"
+          }
+        },
+        {
+          "type": "press",
+          "settings": {
+            "name": "Architectural Digest"
+          }
+        },
+        {
+          "type": "press",
+          "settings": {
+            "name": "Mountain Living"
+          }
+        },
+        {
+          "type": "press",
+          "settings": {
+            "name": "Dwell"
+          }
+        },
+        {
+          "type": "press",
+          "settings": {
+            "name": "House Beautiful"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

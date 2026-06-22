@@ -1,0 +1,223 @@
+<section class="shop-the-look section--lg" id="section-{{ section.id }}">
+  <div class="container--wide">
+    <div class="shop-the-look__header">
+      <div>
+        {% if section.settings.label != blank %}
+          <p class="subheadline shop-the-look__label" style="margin-bottom: 1rem;">{{ section.settings.label }}</p>
+        {% endif %}
+        <h2 class="shop-the-look__headline">
+          {{ section.settings.headline | default: 'Shop The Look' }}
+        </h2>
+      </div>
+    </div>
+
+    <div class="look-feature">
+      <div class="look-feature__room">
+        {% if section.settings.room_image != blank %}
+          <div class="look-feature__room-image">
+            <img
+              src="{{ section.settings.room_image | image_url: width: 1400 }}"
+              srcset="
+                {{ section.settings.room_image | image_url: width: 800 }} 800w,
+                {{ section.settings.room_image | image_url: width: 1200 }} 1200w,
+                {{ section.settings.room_image | image_url: width: 1400 }} 1400w
+              "
+              sizes="(max-width: 900px) 100vw, 60vw"
+              alt="{{ section.settings.room_name | default: 'Featured room' }}"
+              loading="lazy"
+              class="img-cover"
+            >
+          </div>
+        {% else %}
+          <div class="look-feature__room-image" style="background: #2C2825;"></div>
+        {% endif %}
+      </div>
+
+      <div class="look-feature__products">
+        <div class="look-feature__intro">
+          {% if section.settings.room_name != blank %}
+            <p class="look-feature__room-name">{{ section.settings.room_name }}</p>
+          {% endif %}
+          {% if section.settings.room_title != blank %}
+            <h3 class="look-feature__room-title">{{ section.settings.room_title }}</h3>
+          {% endif %}
+          {% if section.settings.room_description != blank %}
+            <p class="look-feature__room-desc">{{ section.settings.room_description }}</p>
+          {% endif %}
+        </div>
+
+        {% for block in section.blocks %}
+          {% if block.type == 'product' %}
+            {% assign featured_product = block.settings.product %}
+            {% if featured_product != blank %}
+              <a class="look-product" href="{{ featured_product.url }}" {{ block.shopify_attributes }}>
+                <div class="look-product__image">
+                  {% if featured_product.featured_image != blank %}
+                    <img
+                      src="{{ featured_product.featured_image | image_url: width: 200 }}"
+                      alt="{{ featured_product.title }}"
+                      loading="lazy"
+                      class="img-cover"
+                    >
+                  {% else %}
+                    <div style="background: rgba(255,255,255,0.05); width: 100%; height: 100%;"></div>
+                  {% endif %}
+                </div>
+                <div class="look-product__info">
+                  {% if featured_product.product_type != blank %}
+                    <p class="look-product__category">{{ featured_product.product_type }}</p>
+                  {% endif %}
+                  <p class="look-product__name">{{ featured_product.title }}</p>
+                  <p class="look-product__price">{{ featured_product.price | money }}</p>
+                </div>
+              </a>
+            {% elsif block.settings.product_title != blank %}
+              <div class="look-product" {{ block.shopify_attributes }}>
+                <div class="look-product__image" style="background: rgba(255,255,255,0.05);"></div>
+                <div class="look-product__info">
+                  {% if block.settings.product_type != blank %}
+                    <p class="look-product__category">{{ block.settings.product_type }}</p>
+                  {% endif %}
+                  <p class="look-product__name">{{ block.settings.product_title }}</p>
+                  {% if block.settings.product_price != blank %}
+                    <p class="look-product__price">{{ block.settings.product_price }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+
+        {% if section.settings.cta_label != blank %}
+          <div style="padding-top: 1.5rem;">
+            <a href="{{ section.settings.cta_url | default: '/collections/all' }}" class="btn btn--ghost">
+              {{ section.settings.cta_label }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop The Look",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "As Seen In"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Section headline",
+      "default": "Shop The Look"
+    },
+    {
+      "type": "image_picker",
+      "id": "room_image",
+      "label": "Room image"
+    },
+    {
+      "type": "text",
+      "id": "room_name",
+      "label": "Room label",
+      "default": "Featured Space"
+    },
+    {
+      "type": "text",
+      "id": "room_title",
+      "label": "Room title",
+      "default": "The Great Room"
+    },
+    {
+      "type": "textarea",
+      "id": "room_description",
+      "label": "Room description",
+      "default": "A gathering space designed around warmth, conversation, and the view. Every piece was chosen to feel as natural as the landscape outside."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Shop All Pieces"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "header",
+          "content": "Manual entry (if no product selected)"
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Product name",
+          "default": "Linen Throw Pillow"
+        },
+        {
+          "type": "text",
+          "id": "product_type",
+          "label": "Product type",
+          "default": "Textiles"
+        },
+        {
+          "type": "text",
+          "id": "product_price",
+          "label": "Price",
+          "default": "$95"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop The Look",
+      "blocks": [
+        {
+          "type": "product",
+          "settings": {
+            "product_title": "Sierra Lounge Chair",
+            "product_type": "Seating",
+            "product_price": "$2,400"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "product_title": "Stone Side Table",
+            "product_type": "Tables",
+            "product_price": "$650"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "product_title": "Woven Wool Throw",
+            "product_type": "Textiles",
+            "product_price": "$320"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

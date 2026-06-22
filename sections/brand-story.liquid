@@ -1,0 +1,168 @@
+<section class="brand-story section--lg" id="section-{{ section.id }}">
+  <div class="container">
+    <div class="brand-story__grid">
+      <div class="brand-story__text-side">
+        {% if section.settings.label != blank %}
+          <p class="subheadline brand-story__label">{{ section.settings.label }}</p>
+        {% endif %}
+
+        <h2 class="brand-story__headline">
+          {{ section.settings.headline | default: 'Where the mountains <em>meet modern</em> living.' }}
+        </h2>
+
+        {% if section.settings.body != blank %}
+          <div class="brand-story__body">{{ section.settings.body }}</div>
+        {% endif %}
+
+        <div class="brand-story__values">
+          {% for block in section.blocks %}
+            {% if block.type == 'value' %}
+              <div class="brand-story__value" {{ block.shopify_attributes }}>
+                <span class="brand-story__value-number">0{{ forloop.index }}</span>
+                <div class="brand-story__value-text">
+                  {% if block.settings.title != blank %}
+                    <strong>{{ block.settings.title }}</strong>
+                  {% endif %}
+                  {{ block.settings.description }}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        {% if section.settings.cta_label != blank %}
+          <a href="{{ section.settings.cta_url | default: '#' }}" class="btn btn--ghost-dark">
+            {{ section.settings.cta_label }}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="brand-story__image-side">
+        {% if section.settings.image_primary != blank %}
+          <div class="brand-story__image-primary img-reveal">
+            <img
+              src="{{ section.settings.image_primary | image_url: width: 900 }}"
+              srcset="
+                {{ section.settings.image_primary | image_url: width: 600 }} 600w,
+                {{ section.settings.image_primary | image_url: width: 900 }} 900w
+              "
+              sizes="(max-width: 900px) 100vw, 50vw"
+              alt="{{ section.settings.image_primary.alt | default: 'Tahoe Modern interior' }}"
+              loading="lazy"
+              class="img-cover"
+            >
+          </div>
+        {% else %}
+          <div class="brand-story__image-primary" style="background: var(--color-bg-secondary); aspect-ratio: 3/4;"></div>
+        {% endif %}
+
+        {% if section.settings.image_secondary != blank %}
+          <div class="brand-story__image-secondary img-reveal">
+            <img
+              src="{{ section.settings.image_secondary | image_url: width: 500 }}"
+              alt="{{ section.settings.image_secondary.alt | default: 'Tahoe Modern detail' }}"
+              loading="lazy"
+              class="img-cover"
+            >
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Story",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "Our Philosophy"
+    },
+    {
+      "type": "richtext",
+      "id": "headline",
+      "label": "Headline",
+      "default": "<p>Where the mountains <em>meet modern</em> living.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body copy",
+      "default": "<p>Tahoe Modern is a full-service interior design studio rooted in the natural beauty of the Sierra Nevada. We design spaces that honor the landscape — warm, textured, and deeply livable. Our curated showroom brings the same sensibility to every room in your home.</p><p>From conception to completion, we work closely with each client to create interiors that are both visually stunning and profoundly functional.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_primary",
+      "label": "Primary image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_secondary",
+      "label": "Secondary image (overlaid)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Brand Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Value title",
+          "default": "Mountain Modern"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Value description",
+          "default": "Design that draws from alpine texture, natural materials, and the timeless beauty of the Sierra."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Story",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "title": "Mountain Modern",
+            "description": "Design that draws from alpine texture, natural materials, and the timeless beauty of the Sierra."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "California Cool",
+            "description": "Effortless living meets elevated craft. Every space we design feels as natural as the landscape around it."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Curated Always",
+            "description": "Every piece in our showroom is chosen with intention — for quality, sustainability, and lasting beauty."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

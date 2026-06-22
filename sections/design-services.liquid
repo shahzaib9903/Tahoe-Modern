@@ -1,0 +1,147 @@
+<section class="design-services section--lg" id="section-{{ section.id }}">
+  <div class="container">
+    <div class="design-services__header">
+      {% if section.settings.label != blank %}
+        <p class="subheadline" style="margin-bottom: 1rem;">{{ section.settings.label }}</p>
+      {% endif %}
+      <h2 class="section-headline">{{ section.settings.headline | default: 'Design Services' }}</h2>
+      {% if section.settings.intro != blank %}
+        <p class="design-services__intro">{{ section.settings.intro }}</p>
+      {% endif %}
+    </div>
+
+    {% if section.blocks.size > 0 %}
+      <div class="services-grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'service' %}
+            <div class="service-block" {{ block.shopify_attributes }}>
+              <div class="service-block__number">0{{ forloop.index }}</div>
+              <h3 class="service-block__title">{{ block.settings.title | default: 'Service' }}</h3>
+              <p class="service-block__desc">{{ block.settings.description }}</p>
+              {% if block.settings.cta_label != blank %}
+                <a href="{{ block.settings.cta_url | default: '#' }}" class="btn--text">
+                  {{ block.settings.cta_label }}
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="services-cta">
+      <p class="services-cta__text">{{ section.settings.cta_intro | default: 'Ready to start your project?' }}</p>
+      {% if section.settings.cta_label != blank %}
+        <a href="{{ section.settings.cta_url | default: '#contact' }}" class="btn btn--primary">
+          {{ section.settings.cta_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Design Services",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "What We Do"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Section headline",
+      "default": "Design Services"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro paragraph",
+      "default": "From initial concept to final styling, we offer a range of services tailored to your vision and lifestyle."
+    },
+    {
+      "type": "text",
+      "id": "cta_intro",
+      "label": "CTA intro text",
+      "default": "Ready to start your project?"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Begin a Consultation"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Service title",
+          "default": "Full Interior Design"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Service description",
+          "default": "A comprehensive design experience from concept through installation. We handle every detail so you can focus on what matters most."
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Link label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Design Services",
+      "blocks": [
+        {
+          "type": "service",
+          "settings": {
+            "title": "Full Interior Design",
+            "description": "A comprehensive design experience from concept through installation. We handle every detail — space planning, material selection, furniture curation, and final styling — so you can focus on what matters most.",
+            "cta_label": "Learn More"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Design Consultation",
+            "description": "An expert perspective when you need it most. In a focused session, we'll walk through your space, answer your questions, and leave you with a clear direction forward.",
+            "cta_label": "Book a Session"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Showroom Curation",
+            "description": "Access to our thoughtfully curated collection of furniture, lighting, textiles, and accessories — all selected to complement the mountain modern aesthetic.",
+            "cta_label": "Visit the Showroom"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

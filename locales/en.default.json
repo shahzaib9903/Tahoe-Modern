@@ -1,0 +1,42 @@
+{
+  "general": {
+    "meta": {
+      "page": "Page {{ page }}"
+    },
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": {
+        "label": "Quantity"
+      },
+      "price": {
+        "regular_price": "Regular price",
+        "sale_price": "Sale price"
+      }
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is currently empty.",
+      "close": "Close"
+    }
+  },
+  "contact": {
+    "form": {
+      "success": "Thank you for reaching out. We'll be in touch shortly."
+    }
+  },
+  "sections": {
+    "header": {
+      "account": "Account",
+      "cart": "Cart"
+    }
+  }
+}

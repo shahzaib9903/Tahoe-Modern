@@ -1,0 +1,149 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="{{ routes.root_url }}" class="footer__logo">
+          {% if section.settings.logo != blank %}
+            <img
+              src="{{ section.settings.logo | image_url: width: 240 }}"
+              alt="{{ shop.name }}"
+              width="120"
+              height="auto"
+            >
+          {% else %}
+            {{ shop.name }}
+          {% endif %}
+        </a>
+        <p class="footer__tagline">
+          {{ section.settings.tagline | default: 'Mountain modern interiors inspired by the landscape of Lake Tahoe.' }}
+        </p>
+        <div class="footer__social">
+          {% if section.settings.instagram_url != blank %}
+            <a href="{{ section.settings.instagram_url }}" class="footer__social-link" target="_blank" rel="noopener">Instagram</a>
+          {% endif %}
+          {% if section.settings.pinterest_url != blank %}
+            <a href="{{ section.settings.pinterest_url }}" class="footer__social-link" target="_blank" rel="noopener">Pinterest</a>
+          {% endif %}
+          {% if section.settings.houzz_url != blank %}
+            <a href="{{ section.settings.houzz_url }}" class="footer__social-link" target="_blank" rel="noopener">Houzz</a>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if linklists[section.settings.menu_1].links.size > 0 %}
+        <div class="footer__col">
+          <p class="footer__col-title">{{ section.settings.menu_1_title | default: 'Explore' }}</p>
+          <nav class="footer__nav">
+            {% for link in linklists[section.settings.menu_1].links %}
+              <a class="footer__nav-link" href="{{ link.url }}">{{ link.title }}</a>
+            {% endfor %}
+          </nav>
+        </div>
+      {% endif %}
+
+      {% if linklists[section.settings.menu_2].links.size > 0 %}
+        <div class="footer__col">
+          <p class="footer__col-title">{{ section.settings.menu_2_title | default: 'Studio' }}</p>
+          <nav class="footer__nav">
+            {% for link in linklists[section.settings.menu_2].links %}
+              <a class="footer__nav-link" href="{{ link.url }}">{{ link.title }}</a>
+            {% endfor %}
+          </nav>
+        </div>
+      {% endif %}
+
+      <div class="footer__col">
+        <p class="footer__col-title">Stay in Touch</p>
+        <div class="footer__newsletter">
+          <p>Receive design inspiration, project updates, and showroom arrivals.</p>
+          <form class="newsletter-form" action="{{ routes.storefront_url }}" method="post">
+            <div class="newsletter-input-group">
+              <input
+                type="email"
+                name="contact[email]"
+                placeholder="Your email address"
+                aria-label="Email address for newsletter"
+                required
+              >
+              <button type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved. Located in Truckee, CA.
+      </p>
+      <nav class="footer__legal" aria-label="Legal navigation">
+        {% if linklists['footer'].links.size > 0 %}
+          {% for link in linklists['footer'].links %}
+            <a class="footer__legal-link" href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a class="footer__legal-link" href="{{ routes.root_url }}/policies/privacy-policy">Privacy Policy</a>
+          <a class="footer__legal-link" href="{{ routes.root_url }}/policies/terms-of-service">Terms</a>
+          <a class="footer__legal-link" href="{{ routes.root_url }}/policies/shipping-policy">Shipping</a>
+        {% endif %}
+      </nav>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Brand tagline",
+      "default": "Mountain modern interiors inspired by the landscape of Lake Tahoe."
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "pinterest_url",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "url",
+      "id": "houzz_url",
+      "label": "Houzz URL"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Footer menu 1",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_title",
+      "label": "Menu 1 title",
+      "default": "Explore"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Footer menu 2"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_title",
+      "label": "Menu 2 title",
+      "default": "Studio"
+    }
+  ]
+}
+{% endschema %}

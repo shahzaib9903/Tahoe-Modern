@@ -1,0 +1,253 @@
+<section class="faq-section section--lg" id="section-{{ section.id }}">
+  <div class="container">
+    <div class="faq-section__header">
+      {% if section.settings.label != blank %}
+        <p class="subheadline" style="margin-bottom: 1.5rem;">{{ section.settings.label }}</p>
+      {% endif %}
+      <h2 class="faq-section__headline">
+        {{ section.settings.headline | default: 'Frequently Asked Questions' }}
+      </h2>
+      {% if section.settings.intro != blank %}
+        <p class="faq-section__intro">{{ section.settings.intro }}</p>
+      {% endif %}
+    </div>
+
+    <div class="faq-list">
+      {% for block in section.blocks %}
+        {% if block.type == 'faq' %}
+          <div class="faq-item" {{ block.shopify_attributes }}>
+            <button
+              class="faq-item__question"
+              aria-expanded="false"
+              aria-controls="faq-answer-{{ block.id }}"
+            >
+              <span>{{ block.settings.question }}</span>
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="faq-item__answer" id="faq-answer-{{ block.id }}" hidden>
+              <div class="faq-item__answer-inner">
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if section.blocks.size > 0 %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% for block in section.blocks %}
+        {% if block.type == 'faq' %}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | strip_html | json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>
+{% endif %}
+
+<style>
+  .faq-section__header {
+    max-width: 640px;
+    margin-bottom: var(--space-xl);
+  }
+  .faq-section__headline {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+  .faq-section__intro {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+  .faq-list {
+    border-top: 1px solid var(--color-border);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .faq-item__question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: var(--color-text);
+    transition: color 0.2s ease;
+  }
+  .faq-item__question:hover {
+    color: var(--color-accent);
+  }
+  .faq-item__icon {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    color: var(--color-accent);
+  }
+  .faq-item__question[aria-expanded="true"] .faq-item__icon {
+    transform: rotate(180deg);
+  }
+  .faq-item__answer {
+    overflow: hidden;
+  }
+  .faq-item__answer-inner {
+    padding-bottom: 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.faq-item__question').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var expanded = this.getAttribute('aria-expanded') === 'true';
+      var answerId = this.getAttribute('aria-controls');
+      var answer = document.getElementById(answerId);
+      this.setAttribute('aria-expanded', !expanded);
+      if (expanded) {
+        answer.hidden = true;
+      } else {
+        answer.hidden = false;
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "Common Questions"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "settings": {
+        "label": "Common Questions",
+        "headline": "Frequently Asked Questions",
+        "intro": "Everything you need to know about working with Tahoe Modern."
+      },
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What is California Alpine design?",
+            "answer": "<p>California Alpine is our signature design style — a blend of contemporary mountain living and laid-back California ease. It means clean lines, organic textures, natural materials, and spaces that feel warm and livable without being fussy. Think: a home that looks like it belongs in the Sierra Nevada and feels effortless to live in.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What does Tahoe Modern do?",
+            "answer": "<p>We are a full-service interior design team and the largest furniture and décor showroom in Truckee, California. We design mountain homes in our signature California Alpine style, from finishes and lighting to furniture and final styling — and we carry a curated collection of pieces in our 3,000 sq. ft. showroom for homeowners who want to shop in person.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What is the Turn Key service?",
+            "answer": "<p>Turn Key is our most comprehensive offering, designed specifically for remote homeowners. We design, purchase, track, coordinate delivery, and fully style your home — so when you arrive, you just turn the key and walk into a finished space. No logistics, no coordination, no stress. You give us the vision; we handle everything else.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do you work with homeowners who don't live in the area?",
+            "answer": "<p>Absolutely — it is one of our specialties. Many of our clients are based outside of Truckee and manage their mountain homes remotely. Our Turn Key service was built exactly for this situation. We handle the entire process on your behalf and keep you updated every step of the way, so distance is never an obstacle.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Can you help with just one room or a small project?",
+            "answer": "<p>Yes. Our Refresh service is designed for homeowners who want to meaningfully update a space they already have — often a living room, primary bedroom, or great room — without a full renovation. We can also help you shop for a single room with a Styling Appointment at our Truckee showroom.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What areas do you serve?",
+            "answer": "<p>We are based in Truckee, California and primarily serve the greater Lake Tahoe region — including Truckee, Tahoe City, Kings Beach, Carnelian Bay, Incline Village, and surrounding communities. For our Turn Key and Full-Service Design clients, we regularly work with homeowners across California and beyond.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How much does a project cost?",
+            "answer": "<p>Project investment varies depending on the scope, size of the home, and service level. We are happy to discuss your project and give you a sense of what to expect during an initial consultation. Reach out to start the conversation — there is no obligation.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do you have a showroom I can visit?",
+            "answer": "<p>Yes — our showroom is located at 10700 Pioneer Trail, Truckee, CA 96161. We are open Thursday 12–4pm, Friday–Saturday 10–4pm. You are welcome to come in and browse, or book a Styling Appointment for dedicated one-on-one time with a member of our team.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

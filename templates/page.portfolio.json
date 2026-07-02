@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "page_intro": {
+      "type": "page-intro",
+      "settings": {
+        "label": "Our Work",
+        "headline": "Portfolio",
+        "body": "<p>Each project begins with a conversation and ends with a home our clients genuinely love living in. Here is a selection of the spaces we have designed across the Lake Tahoe region.</p>"
+      }
+    },
+    "project_grid": {
+      "type": "project-grid",
+      "blocks": {
+        "project_1": {
+          "type": "project",
+          "settings": {
+            "category": "Remodel",
+            "title": "Carnelian Bay",
+            "location": "Carnelian Bay, CA",
+            "description": "A comprehensive remodel built around the family's three favorite colors: black, white, and wood. Every piece chosen to create a true mountain modern home."
+          }
+        },
+        "project_2": {
+          "type": "project",
+          "settings": {
+            "category": "New Build",
+            "title": "Tahoe Donner",
+            "location": "Truckee, CA",
+            "description": "A new construction project designed from the ground up with the California Alpine aesthetic — warm, textured, and built for real mountain life."
+          }
+        },
+        "project_3": {
+          "type": "project",
+          "settings": {
+            "category": "Award-Winning Remodel",
+            "title": "Project Blue Diamond",
+            "location": "Timber Ridge, Truckee, CA",
+            "description": "Winner of the 2023 Mountain Home Award for best interior remodel. Elevated yet approachable — everything a mountain home should be."
+          }
+        },
+        "project_4": {
+          "type": "project",
+          "settings": {
+            "category": "Remodel",
+            "title": "Martis Camp",
+            "location": "Martis Camp, CA",
+            "description": "A thoughtful remodel in one of Tahoe's most coveted communities, designed to feel as grand as the landscape and as livable as home."
+          }
+        }
+      },
+      "blocks_order": ["project_1", "project_2", "project_3", "project_4"]
+    }
+  },
+  "order": ["page_intro", "project_grid"]
+}

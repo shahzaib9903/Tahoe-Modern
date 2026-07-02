@@ -3,9 +3,9 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "eyebrow": "Interior Design Studio — Truckee, CA",
-        "headline": "<p>Mountain modern interiors <em>inspired by the landscape</em> of Lake Tahoe.</p>",
-        "subtext": "Full-service interior design and a curated collection of furnishings for the Tahoe region.",
+        "eyebrow": "Interior Design & Furniture Showroom — Truckee, CA",
+        "headline": "<p>Tahoe Modern — Interior Design &amp; Furniture Showroom <em>in Truckee, California</em></p>",
+        "subtext": "We're Tahoe Modern — a full-service interior design team and the largest furniture and décor showroom in Truckee. We design mountain homes in our signature California Alpine style and make it simple for homeowners near and far to turn an empty house into a home they love.",
         "cta_label": "Explore Our Work",
         "cta_url": "/pages/portfolio"
       }
@@ -14,8 +14,8 @@
       "type": "brand-story",
       "settings": {
         "label": "Our Philosophy",
-        "headline": "<p>Where the mountains <em>meet modern</em> living.</p>",
-        "body": "<p>Tahoe Modern is a full-service interior design studio rooted in the natural beauty of the Sierra Nevada. We design spaces that honor the landscape — warm, textured, and deeply livable. Our curated showroom brings the same sensibility to every room in your home.</p><p>From conception to completion, we work closely with each client to create interiors that are both visually stunning and profoundly functional.</p>",
+        "headline": "<p>California Alpine design <em>rooted in mountain living.</em></p>",
+        "body": "<p>Tahoe Modern is a full-service interior design team and the largest furniture and décor showroom in Truckee. We design mountain homes in our signature California Alpine style — a blend of contemporary mountain living and laid-back California ease — clean lines, organic textures, and durable materials made for real mountain life.</p><p>Whether you are building a new home, refreshing a space you already have, or furnishing from afar, we make it simple to turn an empty house into a home you love.</p>",
         "cta_label": "Our Story",
         "cta_url": "/pages/about"
       },
@@ -23,22 +23,22 @@
         "value_1": {
           "type": "value",
           "settings": {
-            "title": "Mountain Modern",
-            "description": "Design that draws from alpine texture, natural materials, and the timeless beauty of the Sierra."
+            "title": "California Alpine",
+            "description": "Our signature style — contemporary mountain living meets laid-back California ease. Clean lines, organic textures, and materials built for real life at altitude."
           }
         },
         "value_2": {
           "type": "value",
           "settings": {
-            "title": "California Cool",
-            "description": "Effortless living meets elevated craft. Every space we design feels as natural as the landscape around it."
+            "title": "Turn Key Service",
+            "description": "We design, source, deliver, and style your entire home so all you do is walk in and enjoy it. Built for remote homeowners who want a finished home without the logistics."
           }
         },
         "value_3": {
           "type": "value",
           "settings": {
-            "title": "Curated Always",
-            "description": "Every piece in our showroom is chosen with intention — for quality, sustainability, and lasting beauty."
+            "title": "Locally Rooted",
+            "description": "We are proud Truckee locals — partnering with makers and businesses across the region to design homes our neighbors are genuinely happy to live in."
           }
         }
       },
@@ -56,25 +56,25 @@
         "project_1": {
           "type": "project",
           "settings": {
-            "category": "Residential",
-            "title": "Pine & Stone Residence",
-            "location": "Truckee, CA"
+            "category": "Remodel",
+            "title": "Carnelian Bay",
+            "location": "Carnelian Bay, CA"
           }
         },
         "project_2": {
           "type": "project",
           "settings": {
-            "category": "Residential",
-            "title": "Lakeside Modern",
-            "location": "Tahoe City, CA"
+            "category": "New Build",
+            "title": "Tahoe Donner",
+            "location": "Truckee, CA"
           }
         },
         "project_3": {
           "type": "project",
           "settings": {
-            "category": "Residential",
-            "title": "Alpine Retreat",
-            "location": "Incline Village, NV"
+            "category": "Award-Winning Remodel",
+            "title": "Project Blue Diamond",
+            "location": "Timber Ridge, Truckee, CA"
           }
         }
       },
@@ -85,17 +85,17 @@
       "settings": {
         "label": "What We Do",
         "headline": "Design Services",
-        "intro": "From initial concept to final styling, we offer a range of services tailored to your vision and lifestyle.",
+        "intro": "Whether you're furnishing a brand-new build, refreshing a home you've had for years, or just need help pulling one room together — we have a way in.",
         "cta_intro": "Ready to start your project?",
         "cta_label": "Begin a Consultation",
-        "cta_url": "#contact-inquiry"
+        "cta_url": "/pages/services"
       },
       "blocks": {
         "service_1": {
           "type": "service",
           "settings": {
-            "title": "Full Interior Design",
-            "description": "A comprehensive design experience from concept through installation. We handle every detail — space planning, material selection, furniture curation, and final styling — so you can focus on what matters most.",
+            "title": "Turn Key Design",
+            "description": "We design, purchase, track, deliver, and style a complete furniture and decor package — ideal for remote homeowners. When you arrive, you just turn the key and enjoy your new home.",
             "cta_label": "Learn More",
             "cta_url": "/pages/services"
           }
@@ -103,32 +103,41 @@
         "service_2": {
           "type": "service",
           "settings": {
-            "title": "Design Consultation",
-            "description": "An expert perspective when you need it most. In a focused session, we'll walk through your space, answer your questions, and leave you with a clear direction forward.",
-            "cta_label": "Book a Session",
+            "title": "Full-Service Interior Design",
+            "description": "We guide a complete interior from finishes and lighting to furniture, for new construction and whole-home remodels. Every detail considered, every decision supported.",
+            "cta_label": "Learn More",
             "cta_url": "/pages/services"
           }
         },
         "service_3": {
           "type": "service",
           "settings": {
-            "title": "Showroom Curation",
-            "description": "Access to our thoughtfully curated collection of furniture, lighting, textiles, and accessories — all selected to complement the mountain modern aesthetic.",
+            "title": "Refresh",
+            "description": "We transform a space you already have using paint, lighting, and new furniture — often without touching the existing footprint. A meaningful update without a full renovation.",
+            "cta_label": "Learn More",
+            "cta_url": "/pages/services"
+          }
+        },
+        "service_4": {
+          "type": "service",
+          "settings": {
+            "title": "Showroom & Styling Appointments",
+            "description": "Visit our 3,000 sq. ft. Truckee showroom to shop our favorite pieces in person, or book a styling appointment for help pulling a single room together.",
             "cta_label": "Visit the Showroom",
             "cta_url": "/collections/all"
           }
         }
       },
-      "blocks_order": ["service_1", "service_2", "service_3"]
+      "blocks_order": ["service_1", "service_2", "service_3", "service_4"]
     },
     "shop_the_look": {
       "type": "shop-the-look",
       "settings": {
-        "label": "As Seen In",
+        "label": "As Seen In Our Work",
         "headline": "Shop The Look",
-        "room_name": "Featured Space",
-        "room_title": "The Great Room",
-        "room_description": "A gathering space designed around warmth, conversation, and the view. Every piece was chosen to feel as natural as the landscape outside.",
+        "room_name": "Featured Project — Carnelian Bay Remodel",
+        "room_title": "The Living Room",
+        "room_description": "This comprehensive remodel was built around the family's three favorite colors: black, white, and wood. Furniture and decor chosen to turn their vision into a true mountain modern home.",
         "cta_label": "Shop All Pieces",
         "cta_url": "/collections/all"
       },
@@ -136,25 +145,25 @@
         "product_1": {
           "type": "product",
           "settings": {
-            "product_title": "Sierra Lounge Chair",
+            "product_title": "Sectional Sofa",
             "product_type": "Seating",
-            "product_price": "$2,400"
+            "product_price": ""
           }
         },
         "product_2": {
           "type": "product",
           "settings": {
-            "product_title": "Stone Side Table",
+            "product_title": "Coffee Table",
             "product_type": "Tables",
-            "product_price": "$650"
+            "product_price": ""
           }
         },
         "product_3": {
           "type": "product",
           "settings": {
-            "product_title": "Woven Wool Throw",
-            "product_type": "Textiles",
-            "product_price": "$320"
+            "product_title": "Area Rug",
+            "product_type": "Rugs & Textiles",
+            "product_price": ""
           }
         }
       },
@@ -173,34 +182,34 @@
         "product_1": {
           "type": "product",
           "settings": {
-            "title": "Sierra Lounge Chair",
+            "title": "Lounge Chair",
             "category": "Seating",
-            "price": "$2,400",
+            "price": "",
             "badge": "New"
           }
         },
         "product_2": {
           "type": "product",
           "settings": {
-            "title": "Alpine Pendant Light",
+            "title": "Pendant Light",
             "category": "Lighting",
-            "price": "$780"
+            "price": ""
           }
         },
         "product_3": {
           "type": "product",
           "settings": {
-            "title": "Stone Console Table",
+            "title": "Console Table",
             "category": "Tables",
-            "price": "$1,200"
+            "price": ""
           }
         },
         "product_4": {
           "type": "product",
           "settings": {
-            "title": "Woven Area Rug",
+            "title": "Area Rug",
             "category": "Rugs & Textiles",
-            "price": "$1,650"
+            "price": ""
           }
         }
       },
@@ -220,33 +229,33 @@
           "type": "article",
           "settings": {
             "tag": "Design Story",
-            "title": "Designing for the Mountain Modern Lifestyle",
-            "excerpt": "How we approach each project with a deep understanding of the Tahoe lifestyle — warm, textured, and deeply livable.",
-            "date": "June 2025"
+            "title": "What Is California Alpine Design?",
+            "excerpt": "Our signature style blends contemporary mountain living with laid-back California ease — and it starts with understanding the way people actually live at altitude.",
+            "date": "2025"
           }
         },
         "article_2": {
           "type": "article",
           "settings": {
-            "tag": "Showroom",
-            "title": "New Arrivals: Summer 2025 Collection",
-            "excerpt": "Our latest curation brings together artisan ceramics, reclaimed wood furniture, and hand-loomed textiles.",
-            "date": "May 2025"
+            "tag": "Project",
+            "title": "Project Blue Diamond Wins 2023 Mountain Home Award",
+            "excerpt": "Our Timber Ridge remodel took home the award for best interior remodel — elevated yet approachable, and everything we want a mountain home to be.",
+            "date": "2023"
           }
         },
         "article_3": {
           "type": "article",
           "settings": {
-            "tag": "Press",
-            "title": "Tahoe Modern Featured in Mountain Living Magazine",
-            "excerpt": "Our Pine & Stone Residence project was selected as one of the top mountain homes of the year.",
-            "date": "April 2025"
+            "tag": "Showroom",
+            "title": "New to the Showroom: What We're Loving Right Now",
+            "excerpt": "A look at the pieces we've been curating for the Truckee showroom — furniture, lighting, rugs, and art selected for real mountain life.",
+            "date": "2025"
           }
         },
         "press_1": {
           "type": "press",
           "settings": {
-            "name": "Architectural Digest"
+            "name": "Mountain Home"
           }
         },
         "press_2": {
@@ -264,7 +273,7 @@
         "press_4": {
           "type": "press",
           "settings": {
-            "name": "House Beautiful"
+            "name": "Houzz"
           }
         }
       },
@@ -274,11 +283,11 @@
       "type": "contact-inquiry",
       "settings": {
         "label": "Start a Project",
-        "headline": "<p>Let's create <em>something beautiful</em> together.</p>",
-        "body": "Whether you're building a new home, refreshing a space, or looking to furnish with intention — we'd love to hear from you. Every great interior begins with a conversation.",
-        "location": "Truckee, CA 96161",
+        "headline": "<p>Let's build <em>something you love</em> together.</p>",
+        "body": "Whether you're building a new home, refreshing a space you already have, or looking to furnish with intention — we'd love to hear from you. Every great interior begins with a conversation.",
+        "location": "10700 Pioneer Trail, Truckee, CA 96161",
         "email": "studio@tahoemodernhome.com",
-        "hours": "Mon–Fri, 9am–5pm PT",
+        "hours": "Thu 12–4pm, Fri–Sat 10–4pm",
         "submit_label": "Send Inquiry"
       }
     }

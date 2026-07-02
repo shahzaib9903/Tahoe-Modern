@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "page_intro": {
+      "type": "page-intro",
+      "settings": {
+        "label": "Got Questions?",
+        "headline": "Frequently Asked Questions",
+        "body": "<p>Everything you need to know about working with Tahoe Modern — from our design services and process to visiting our Truckee showroom.</p>"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "label": "Common Questions",
+        "headline": "We have answers.",
+        "intro": ""
+      },
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is California Alpine design?",
+            "answer": "<p>California Alpine is our signature design style — a blend of contemporary mountain living and laid-back California ease. It means clean lines, organic textures, natural materials, and spaces that feel warm and livable without being fussy. Think: a home that looks like it belongs in the Sierra Nevada and feels effortless to live in.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Tahoe Modern do?",
+            "answer": "<p>We are a full-service interior design team and the largest furniture and décor showroom in Truckee, California. We design mountain homes in our signature California Alpine style, from finishes and lighting to furniture and final styling — and we carry a curated collection of pieces in our 3,000 sq. ft. showroom for homeowners who want to shop in person.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the Turn Key service?",
+            "answer": "<p>Turn Key is our most comprehensive offering, designed specifically for remote homeowners. We design, purchase, track, coordinate delivery, and fully style your home — so when you arrive, you just turn the key and walk into a finished space. No logistics, no coordination, no stress. You give us the vision; we handle everything else.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you work with homeowners who don't live in the area?",
+            "answer": "<p>Absolutely — it is one of our specialties. Many of our clients are based outside of Truckee and manage their mountain homes remotely. Our Turn Key service was built exactly for this situation. We handle the entire process on your behalf and keep you updated every step of the way, so distance is never an obstacle.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you help with just one room or a small project?",
+            "answer": "<p>Yes. Our Refresh service is designed for homeowners who want to meaningfully update a space they already have — often a living room, primary bedroom, or great room — without a full renovation. We can also help you shop for a single room with a Styling Appointment at our Truckee showroom.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "What areas do you serve?",
+            "answer": "<p>We are based in Truckee, California and primarily serve the greater Lake Tahoe region — including Truckee, Tahoe City, Kings Beach, Carnelian Bay, Incline Village, and surrounding communities. For our Turn Key and Full-Service Design clients, we regularly work with homeowners across California and beyond.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does a project cost?",
+            "answer": "<p>Project investment varies depending on the scope, size of the home, and service level. We are happy to discuss your project and give you a sense of what to expect during an initial consultation. Reach out to start the conversation — there is no obligation.</p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you have a showroom I can visit?",
+            "answer": "<p>Yes — our showroom is located at 10700 Pioneer Trail, Truckee, CA 96161. We are open Thursday 12–4pm, Friday–Saturday 10–4pm. You are welcome to come in and browse, or book a Styling Appointment for dedicated one-on-one time with a member of our team.</p>"
+          }
+        }
+      },
+      "blocks_order": ["faq_1", "faq_2", "faq_3", "faq_4", "faq_5", "faq_6", "faq_7", "faq_8"]
+    }
+  },
+  "order": ["page_intro", "faq"]
+}

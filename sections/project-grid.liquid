@@ -1,0 +1,225 @@
+<section class="project-grid section--lg" id="section-{{ section.id }}">
+  <div class="container--wide">
+    {% if section.blocks.size > 0 %}
+      <div class="project-grid__items">
+        {% for block in section.blocks %}
+          {% if block.type == 'project' %}
+            <div class="project-grid__item" {{ block.shopify_attributes }}>
+              <div class="project-grid__image">
+                {% if block.settings.image != blank %}
+                  {% assign img = block.settings.image %}
+                  {% if block.settings.link != blank %}
+                    <a href="{{ block.settings.link }}">
+                  {% endif %}
+                  <img
+                    src="{{ img | image_url: width: 900 }}"
+                    srcset="
+                      {{ img | image_url: width: 500 }} 500w,
+                      {{ img | image_url: width: 900 }} 900w
+                    "
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    alt="{{ img.alt | default: block.settings.title }}"
+                    loading="lazy"
+                    class="img-cover"
+                  >
+                  {% if block.settings.link != blank %}
+                    </a>
+                  {% endif %}
+                {% else %}
+                  {% if block.settings.link != blank %}
+                    <a href="{{ block.settings.link }}" style="display: block; width: 100%; height: 100%; background: var(--color-bg-secondary);"></a>
+                  {% else %}
+                    <div style="width: 100%; height: 100%; background: var(--color-bg-secondary);"></div>
+                  {% endif %}
+                {% endif %}
+              </div>
+
+              <div class="project-grid__meta">
+                {% if block.settings.category != blank %}
+                  <p class="project-grid__category">{{ block.settings.category }}</p>
+                {% endif %}
+                {% if block.settings.title != blank %}
+                  {% if block.settings.link != blank %}
+                    <a href="{{ block.settings.link }}">
+                      <h3 class="project-grid__title">{{ block.settings.title }}</h3>
+                    </a>
+                  {% else %}
+                    <h3 class="project-grid__title">{{ block.settings.title }}</h3>
+                  {% endif %}
+                {% endif %}
+                {% if block.settings.location != blank %}
+                  <p class="project-grid__location">{{ block.settings.location }}</p>
+                {% endif %}
+                {% if block.settings.description != blank %}
+                  <p class="project-grid__description">{{ block.settings.description }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: var(--space-2xl) 0;">
+        <p style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 300; color: var(--color-text-secondary);">
+          Projects coming soon.
+        </p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .project-grid__items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem 3rem;
+  }
+  @media (max-width: 768px) {
+    .project-grid__items {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+  .project-grid__image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: var(--color-bg-secondary);
+    margin-bottom: 1.25rem;
+  }
+  .project-grid__image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .project-grid__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .project-grid__item:hover .project-grid__image img {
+    transform: scale(1.03);
+  }
+  .project-grid__category {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+  }
+  .project-grid__title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .project-grid__title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .project-grid__title a:hover {
+    color: var(--color-accent);
+  }
+  .project-grid__location {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.75rem;
+  }
+  .project-grid__description {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Project Grid",
+  "tag": "div",
+  "blocks": [
+    {
+      "type": "project",
+      "name": "Project",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Project image"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category (e.g. Remodel, New Build)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Project name"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Short description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Project Grid",
+      "blocks": [
+        {
+          "type": "project",
+          "settings": {
+            "category": "Remodel",
+            "title": "Carnelian Bay",
+            "location": "Carnelian Bay, CA",
+            "description": "A comprehensive remodel built around the family's three favorite colors: black, white, and wood. Every piece chosen to create a true mountain modern home."
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "New Build",
+            "title": "Tahoe Donner",
+            "location": "Truckee, CA",
+            "description": "A new construction project designed from the ground up with the California Alpine aesthetic — warm, textured, and built for real mountain life."
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "Award-Winning Remodel",
+            "title": "Project Blue Diamond",
+            "location": "Timber Ridge, Truckee, CA",
+            "description": "Winner of the 2023 Mountain Home Award for best interior remodel. Elevated yet approachable — everything a mountain home should be."
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "Remodel",
+            "title": "Martis Camp",
+            "location": "Martis Camp, CA",
+            "description": "A thoughtful remodel in one of Tahoe's most coveted communities, designed to feel as grand as the landscape and as livable as home."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

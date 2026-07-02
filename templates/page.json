@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "page_intro": {
+      "type": "page-intro",
+      "settings": {
+        "label": "",
+        "headline": "{{ page.title }}",
+        "body": "{{ page.content }}"
+      }
+    }
+  },
+  "order": ["page_intro"]
+}

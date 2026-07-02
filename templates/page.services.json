@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "page_intro": {
+      "type": "page-intro",
+      "settings": {
+        "label": "What We Do",
+        "headline": "Design Services",
+        "body": "<p>Whether you're furnishing a brand-new build, refreshing a home you've had for years, or just need help pulling one room together — we have a way in. Every service is designed to meet you where you are.</p>"
+      }
+    },
+    "design_services": {
+      "type": "design-services",
+      "settings": {
+        "label": "",
+        "headline": "",
+        "intro": "From concept through delivery, our team manages every detail so you can focus on enjoying your home. Here is how we work.",
+        "cta_intro": "Not sure which service is right for you?",
+        "cta_label": "Start a Conversation",
+        "cta_url": "/pages/contact"
+      },
+      "blocks": {
+        "service_1": {
+          "type": "service",
+          "settings": {
+            "title": "Turn Key Design",
+            "description": "We design, purchase, track, deliver, and style a complete furniture and décor package — ideal for remote homeowners. When you arrive, you just turn the key and enjoy your new home.",
+            "cta_label": "Learn More",
+            "cta_url": "/pages/contact"
+          }
+        },
+        "service_2": {
+          "type": "service",
+          "settings": {
+            "title": "Full-Service Interior Design",
+            "description": "We guide a complete interior from finishes and lighting to furniture, for new construction and whole-home remodels. Every detail considered, every decision supported.",
+            "cta_label": "Learn More",
+            "cta_url": "/pages/contact"
+          }
+        },
+        "service_3": {
+          "type": "service",
+          "settings": {
+            "title": "Refresh",
+            "description": "We transform a space you already have using paint, lighting, and new furniture — often without touching the existing footprint. A meaningful update without a full renovation.",
+            "cta_label": "Learn More",
+            "cta_url": "/pages/contact"
+          }
+        },
+        "service_4": {
+          "type": "service",
+          "settings": {
+            "title": "Showroom & Styling Appointments",
+            "description": "Visit our 3,000 sq. ft. Truckee showroom to shop our favorite pieces in person, or book a styling appointment for help pulling a single room together.",
+            "cta_label": "Visit the Showroom",
+            "cta_url": "/collections/all"
+          }
+        }
+      },
+      "blocks_order": ["service_1", "service_2", "service_3", "service_4"]
+    }
+  },
+  "order": ["page_intro", "design_services"]
+}
